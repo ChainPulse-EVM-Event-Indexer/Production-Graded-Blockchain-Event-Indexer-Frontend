@@ -20,6 +20,7 @@ A modern, layman-friendly EVM blockchain explorer and live indexer telemetry das
 
 - **Framework:** Next.js (App Router, TypeScript, `src/` directory) on port `3001`
 - **Styling & Theme:** Tailwind CSS + CSS Variables + `next-themes` (Light & Dark theme toggle)
+- **Data Fetching & Caching:** Typed `fetch` API client + TanStack React Query (`@tanstack/react-query`)
 - **Icons:** `lucide-react`
 - **Backend API:** NestJS REST API (`NEXT_PUBLIC_API_BASE_URL=http://localhost:3000/api/v1`)
 
@@ -59,8 +60,10 @@ Frontend runs at `http://localhost:3001` (ensure the backend API is running on `
 - [x] Install `next-themes` (Light/Dark theme) and `lucide-react` (icons)
 
 #### 9.2 Types, API Client & Layman Formatters
+- [ ] Install `@tanstack/react-query` and configure `QueryClientProvider`
 - [ ] Create TypeScript interfaces in `src/types/` matching backend `/api/v1` responses (`SerializedBlock`, `SerializedTransaction`, `SerializedEventLog`, `CheckpointStatus`, `HealthStatus`, pagination)
 - [ ] Build centralized typed `fetch` client in `src/lib/api.ts` (query params builder, error normalization, `cache: 'no-store'` for live endpoints)
+- [ ] Build TanStack React Query hooks in `src/hooks/` (auto-polling for live dashboard, paginated explorer queries)
 - [ ] Build formatting & layman helpers in `src/lib/format.ts` (hash/address truncation, Wei → ETH, relative timestamps, block capacity %, known event signature hints like ERC-20 `Transfer` / `Approval`)
 
 #### 9.3 Futuristic Theme Shell & Shared UI
